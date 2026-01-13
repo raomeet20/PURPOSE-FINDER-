@@ -1,4 +1,5 @@
 
+// Fix: Added missing PlanTier export used in PricingSelection.tsx
 export type PlanTier = 'foundation' | 'elite';
 
 export interface UserData {

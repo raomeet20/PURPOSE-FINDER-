@@ -4,7 +4,8 @@ import { UserData, PurposeAnalysis } from "./types";
 import { SYSTEM_INSTRUCTION, RESPONSE_SCHEMA } from "./constants";
 
 export const generatePurposeAnalysis = async (userData: UserData): Promise<PurposeAnalysis> => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
+  // Fix: Initializing Gemini client using direct process.env.API_KEY as per guidelines
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
   
   const prompt = `
     Analyze the following user profile and architect their life purpose. 
@@ -23,6 +24,7 @@ export const generatePurposeAnalysis = async (userData: UserData): Promise<Purpo
     - Free Flow Thoughts: ${userData.freeFlowText || 'None'}
   `;
 
+  // Fix: Using gemini-3-pro-preview for complex reasoning task with thinkingBudget
   const response = await ai.models.generateContent({
     model: "gemini-3-pro-preview",
     contents: prompt,
@@ -34,6 +36,7 @@ export const generatePurposeAnalysis = async (userData: UserData): Promise<Purpo
     },
   });
 
+  // Fix: Accessing .text as a property, not a method
   if (!response.text) {
     throw new Error("No response generated from Purpose Finder AI.");
   }
@@ -47,7 +50,8 @@ export const generatePurposeAnalysis = async (userData: UserData): Promise<Purpo
 };
 
 export const generateSpeech = async (text: string): Promise<string> => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
+  // Fix: Initializing Gemini client using direct process.env.API_KEY as per guidelines
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
   
   const response = await ai.models.generateContent({
     model: "gemini-2.5-flash-preview-tts",

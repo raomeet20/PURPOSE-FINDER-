@@ -26,8 +26,8 @@ export const PricingSelection: React.FC<PricingSelectionProps> = ({ onSelect }) 
           <div className="space-y-2">
             <h3 className="text-xl font-bold uppercase tracking-widest text-white/60">Foundation</h3>
             <div className="flex items-baseline gap-1">
-              <span className="text-4xl font-bold">₹50</span>
-              <span className="text-white/30 text-sm">/ diagnostic</span>
+              <span className="text-4xl font-bold">₹99</span>
+              <span className="text-white/30 text-sm">/ month</span>
             </div>
           </div>
           
@@ -60,8 +60,8 @@ export const PricingSelection: React.FC<PricingSelectionProps> = ({ onSelect }) 
           <div className="space-y-2">
             <h3 className="text-xl font-bold uppercase tracking-widest text-white">Elite Architecture</h3>
             <div className="flex items-baseline gap-1">
-              <span className="text-4xl font-bold">₹200</span>
-              <span className="text-white/30 text-sm">/ diagnostic</span>
+              <span className="text-4xl font-bold">₹400</span>
+              <span className="text-white/30 text-sm">/ month</span>
             </div>
           </div>
           
